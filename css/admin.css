@@ -1,0 +1,1877 @@
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+    --bg: #FFFFFF;
+    --sidebar: #0B1220;
+    --panel: #FFFFFF;
+    --panel-2: #F4F8FB;
+    --border: #E2E8F0;
+    --text: #0B1220;
+    --muted: #5B6B7F;
+    --cyan: #1EC8F5;
+    --cyan-dark: #0A8FB8;
+    --cyan-soft: rgba(30, 200, 245, .14);
+    --purple: #0B1220;
+    --purple-soft: rgba(11, 18, 32, .06);
+    --green: #16A34A;
+    --amber: #D97706;
+    --red: #DC2626;
+    --radius: 14px;
+
+    /* Colores del sidebar (fondo azul marino) */
+    --sidebar-text: #F1F5F9;
+    --sidebar-muted: #8A97AB;
+    --sidebar-border: rgba(255, 255, 255, .08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at 85% -10%, rgba(30, 200, 245, .10), transparent 40%),
+        radial-gradient(circle at 10% 110%, rgba(11, 18, 32, .04), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    border: 1px solid rgba(30, 200, 245, 0.35);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 25px 80px rgba(11, 18, 32, 0.12);
+    text-align: center;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 60px;
+    font-weight: 900;
+    letter-spacing: -8px;
+    margin-bottom: 10px;
+}
+
+.logo b {
+    color: #1EC8F5;
+}
+
+.login-card h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #5B6B7F;
+    margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    background: #F4F8FB;
+    color: #0B1220;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #1EC8F5;
+}
+
+#loginButton {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #1EC8F5;
+    color: #0B1220;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#loginButton:hover {
+    background: #0A8FB8;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(30, 200, 245, .35);
+}
+
+.error-message {
+    color: #DC2626;
+    font-size: 13px;
+    margin-top: 15px;
+    min-height: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #0A8FB8;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   LAYOUT: SIDEBAR + CONTENIDO
+========================================================= */
+
+.dashboard {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px;
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    border-right: 1px solid var(--sidebar-border);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px 22px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-brand strong {
+    display: block;
+    font-size: 14px;
+    letter-spacing: .5px;
+}
+
+.sidebar-brand span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--sidebar-muted);
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+    box-shadow: 0 0 0 3px rgba(30, 200, 245, .18), 0 0 18px rgba(30, 200, 245, .3);
+}
+
+.avatar.small {
+    width: 34px;
+    height: 34px;
+    font-size: 11px;
+    box-shadow: 0 0 0 2px rgba(30, 200, 245, .18);
+}
+
+/* Navegación */
+
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sidebar-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.admin-tab .tab-icon {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.admin-tab:hover {
+    color: var(--sidebar-text);
+    background: rgba(255, 255, 255, .06);
+}
+
+.admin-tab.active {
+    color: var(--cyan);
+    background: rgba(30, 200, 245, .14);
+}
+
+.admin-tab.active::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+/* Pie del sidebar */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--sidebar-border);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px 14px;
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 13px;
+}
+
+.sidebar-user span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--sidebar-muted);
+}
+
+#logoutButton {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sidebar-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#logoutButton:hover {
+    color: #FF6B7A;
+    border-color: rgba(255, 107, 122, .35);
+    background: rgba(255, 107, 122, .08);
+}
+
+/* Contenido */
+
+.content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-header {
+    height: 75px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(8px);
+}
+
+.topbar-title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.date-chip {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel-2);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-main {
+    padding: 28px 32px 50px;
+}
+
+
+/* =========================================================
+   TÍTULOS DE SECCIÓN
+========================================================= */
+
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-heading {
+    font-size: 26px;
+}
+
+.welcome {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.add-button {
+    background: linear-gradient(135deg, var(--cyan), #0A8FB8);
+    border: none;
+    color: #0B1220;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(30, 200, 245, .3);
+    transition: .2s;
+}
+
+.add-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(30, 200, 245, .45);
+}
+
+
+/* =========================================================
+   TARJETAS DE ESTADÍSTICAS (productos / servicios)
+========================================================= */
+
+.admin-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-card {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(11, 18, 32, .05);
+    transition: .2s;
+}
+
+.admin-card:hover {
+    border-color: rgba(30, 200, 245, .55);
+}
+
+/* Primera tarjeta destacada (azul marino) */
+.admin-cards .admin-card:first-child {
+    border-color: rgba(11, 18, 32, .7);
+    box-shadow: 0 0 0 1px rgba(11, 18, 32, .12), 0 8px 24px rgba(11, 18, 32, .12);
+}
+
+.admin-card > span {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--cyan-soft);
+    border: 1px solid rgba(30, 200, 245, .35);
+    font-size: 20px;
+}
+
+.admin-cards .admin-card:first-child > span {
+    background: var(--purple-soft);
+    border-color: rgba(11, 18, 32, .2);
+}
+
+.admin-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-card strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 28px;
+    color: var(--text);
+}
+
+#servicesSection .admin-card strong {
+    font-size: 24px;
+}
+
+
+/* =========================================================
+   TABLAS (productos / servicios)
+========================================================= */
+
+.products-section {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(11, 18, 32, .05);
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.table-header h2 {
+    font-size: 17px;
+}
+
+.table-header input {
+    width: 280px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    outline: none;
+    transition: .2s;
+}
+
+.table-header input:focus {
+    border-color: var(--cyan);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+thead {
+    background: var(--panel-2);
+}
+
+th {
+    padding: 14px 18px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: background .2s;
+}
+
+tbody tr:hover {
+    background: rgba(30, 200, 245, .06);
+}
+
+.product-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    font-size: 22px;
+}
+
+.product-name strong {
+    display: block;
+}
+
+.product-name small {
+    display: block;
+    max-width: 200px;
+    color: #7A8AA0;
+    margin-top: 3px;
+}
+
+.stock {
+    font-weight: bold;
+    color: var(--green);
+}
+
+.low-stock {
+    color: var(--amber);
+}
+
+/* Insignias con contorno */
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: rgba(11, 18, 32, .04);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.badge.active {
+    color: var(--cyan-dark);
+    background: var(--cyan-soft);
+    border-color: rgba(10, 143, 184, .4);
+}
+
+.badge.inactive {
+    color: var(--red);
+    background: rgba(220, 38, 38, .08);
+    border-color: rgba(220, 38, 38, .35);
+}
+
+.badge.promotion {
+    color: var(--amber);
+    background: rgba(245, 158, 11, .1);
+    border-color: rgba(217, 119, 6, .4);
+}
+
+.price-promotion span {
+    display: block;
+    text-decoration: line-through;
+    color: #7A8AA0;
+    font-size: 11px;
+}
+
+.price-promotion strong {
+    color: var(--cyan-dark);
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.actions button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--panel-2);
+    transition: .2s;
+}
+
+.actions .delete-button:hover {
+    background: rgba(220, 38, 38, .1);
+    border-color: rgba(220, 38, 38, .35);
+}
+
+.actions .edit-button:hover {
+    background: var(--cyan-soft);
+    border-color: rgba(30, 200, 245, .5);
+}
+
+.empty-table {
+    text-align: center;
+    color: #7A8AA0;
+    padding: 40px;
+}
+
+
+/* =========================================================
+   MODALES
+========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(11, 18, 32, .55);
+    backdrop-filter: blur(4px);
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid rgba(30, 200, 245, .3);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 30px 100px rgba(11, 18, 32, .25), 0 0 40px rgba(30, 200, 245, .06);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+}
+
+.modal-header button {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #334155;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    outline: none;
+    transition: .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--cyan);
+}
+
+.form-group select option {
+    background: var(--bg);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.promotion-box {
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(11, 18, 32, .15);
+    border-radius: 12px;
+    background: var(--purple-soft);
+}
+
+.promotion-box > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.save-button {
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.save-button {
+    border: none;
+    background: linear-gradient(135deg, var(--cyan), #0A8FB8);
+    color: #0B1220;
+}
+
+
+/* =========================================================
+   RESERVAS DE SERVICIO
+========================================================= */
+
+.admin-section {
+    margin-top: 48px;
+    scroll-margin-top: 20px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+}
+
+.section-header p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Estadísticas */
+
+.reservation-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.reservation-stat-card {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(11, 18, 32, .05);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.reservation-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(30, 200, 245, .55);
+}
+
+.reservation-stat-card.total {
+    border-color: rgba(11, 18, 32, .7);
+    box-shadow: 0 0 0 1px rgba(11, 18, 32, .12), 0 8px 24px rgba(11, 18, 32, .12);
+}
+
+.reservation-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--cyan-soft);
+    border: 1px solid rgba(30, 200, 245, .35);
+    color: var(--cyan-dark);
+    font-size: 20px;
+}
+
+.reservation-stat-card p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.reservation-stat-card h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.reservation-stat-card.total .reservation-stat-icon {
+    color: var(--purple);
+    background: var(--purple-soft);
+    border-color: rgba(11, 18, 32, .2);
+}
+
+.reservation-stat-card.pending .reservation-stat-icon {
+    color: var(--amber);
+    background: rgba(245, 158, 11, .1);
+    border-color: rgba(217, 119, 6, .3);
+}
+
+.reservation-stat-card.completed .reservation-stat-icon {
+    color: var(--green);
+    background: rgba(22, 163, 74, .1);
+    border-color: rgba(22, 163, 74, .3);
+}
+
+.reservation-stat-card.cancelled .reservation-stat-icon {
+    color: var(--red);
+    background: rgba(220, 38, 38, .08);
+    border-color: rgba(220, 38, 38, .3);
+}
+
+/* Buscador y filtros */
+
+.reservations-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.reservations-toolbar input,
+.reservations-toolbar select {
+    min-height: 44px;
+    padding: 0 16px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.reservations-toolbar input {
+    flex: 1;
+    min-width: 230px;
+}
+
+.reservations-toolbar select {
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.reservations-toolbar input:focus,
+.reservations-toolbar select:focus {
+    border-color: var(--cyan);
+}
+
+.reservations-toolbar input::placeholder {
+    color: #8A97AB;
+}
+
+.reservations-toolbar option {
+    color: var(--text);
+    background: var(--panel);
+}
+
+.reservations-toolbar button {
+    min-height: 44px;
+    padding: 0 18px;
+    color: var(--cyan-dark);
+    background: var(--cyan-soft);
+    border: 1px solid rgba(10, 143, 184, .35);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.reservations-toolbar button:hover {
+    background: rgba(30, 200, 245, .26);
+}
+
+/* Tabla */
+
+.reservations-table-wrapper {
+    margin-top: 8px;
+    width: 100%;
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(11, 18, 32, .05);
+}
+
+.reservations-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+.reservations-table thead {
+    background: var(--panel-2);
+}
+
+.reservations-table th {
+    padding: 15px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.reservations-table td {
+    padding: 15px 16px;
+    color: #1E293B;
+    font-size: 13px;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.reservations-table tbody tr {
+    transition: background .2s ease;
+}
+
+.reservations-table tbody tr:hover {
+    background: rgba(30, 200, 245, .06);
+}
+
+.reservations-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.reservations-table td strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* Estados (pastillas con contorno) */
+
+.reservation-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.reservation-status.pendiente {
+    color: var(--amber);
+    background: rgba(245, 158, 11, .1);
+    border: 1px solid rgba(217, 119, 6, .45);
+}
+
+.reservation-status.en_proceso {
+    color: var(--cyan-dark);
+    background: var(--cyan-soft);
+    border: 1px solid rgba(10, 143, 184, .45);
+}
+
+.reservation-status.completado {
+    color: var(--green);
+    background: rgba(22, 163, 74, .08);
+    border: 1px solid rgba(22, 163, 74, .4);
+}
+
+.reservation-status.cancelado {
+    color: var(--red);
+    background: rgba(220, 38, 38, .08);
+    border: 1px solid rgba(220, 38, 38, .4);
+}
+
+/* Mensajes de la tabla */
+
+.reservations-loading,
+.reservations-empty,
+.reservations-error {
+    padding: 35px !important;
+    text-align: center !important;
+    color: #5B6B7F !important;
+}
+
+.reservations-error {
+    color: var(--red) !important;
+}
+
+/* Selector de estado */
+
+.reservation-status-select {
+    min-width: 130px;
+    padding: 9px 12px;
+    border: 1px solid rgba(10, 143, 184, .3);
+    border-radius: 10px;
+    background: var(--panel-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .2s ease;
+}
+
+.reservation-status-select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(30, 200, 245, .15);
+}
+
+.reservation-status-select option {
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* =========================================================
+   VENTANA DE DETALLES DE RESERVA
+========================================================= */
+
+.reservation-details-modal[hidden] {
+    display: none !important;
+}
+
+.reservation-details-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(11, 18, 32, .55);
+    backdrop-filter: blur(6px);
+}
+
+.reservation-details-content {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid rgba(30, 200, 245, .35);
+    border-radius: 18px;
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(11, 18, 32, .25);
+}
+
+.reservation-details-content h2 {
+    margin: 0 35px 24px 0;
+    color: var(--cyan-dark);
+    font-size: 1.4rem;
+}
+
+.reservation-details-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(11, 18, 32, .06);
+    color: var(--text);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.reservation-details-close:hover {
+    background: #e5484d;
+    color: #FFFFFF;
+}
+
+.reservation-detail-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(11, 18, 32, .09);
+}
+
+.reservation-detail-item span {
+    color: #5B6B7F;
+    font-size: .82rem;
+}
+
+.reservation-detail-item p {
+    margin: 5px 0 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.view-reservation-btn {
+    padding: 8px 12px;
+    border: 1px solid rgba(10, 143, 184, .4);
+    border-radius: 8px;
+    background: var(--cyan-soft);
+    color: var(--cyan-dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-reservation-btn:hover {
+    background: rgba(30, 200, 245, .28);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .reservation-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .admin-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    /* El sidebar pasa a ser una barra superior */
+    .sidebar {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-brand {
+        padding: 0;
+        margin: 0;
+        border-bottom: none;
+    }
+
+    .admin-navigation {
+        order: 3;
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .admin-tab {
+        width: auto;
+        flex: 1;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .admin-tab.active::before {
+        display: none;
+    }
+
+    .sidebar-footer {
+        margin: 0 0 0 auto;
+        padding: 0;
+        border-top: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sidebar-user {
+        padding: 0;
+    }
+
+    .sidebar-user div:last-child {
+        display: none;
+    }
+
+    #logoutButton {
+        width: auto;
+    }
+
+    .admin-header {
+        padding: 0 20px;
+        height: 64px;
+    }
+
+    .admin-main {
+        padding: 22px 16px 40px;
+    }
+
+    .reservations-table-wrapper {
+        border-radius: 12px;
+    }
+
+    .reservations-table {
+        min-width: 900px;
+    }
+
+    .reservations-table th,
+    .reservations-table td {
+        padding: 12px 10px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .page-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-header input {
+        width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .reservation-stat-card {
+        padding: 15px 12px;
+        gap: 10px;
+    }
+
+    .reservation-stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .reservation-stat-card h3 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .reservations-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reservations-toolbar input,
+    .reservations-toolbar select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .admin-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .reservation-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESUMEN VISUAL (GRÁFICO + PANELES)
+========================================================= */
+
+.overview {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(11, 18, 32, .05);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.panel-header h2 {
+    font-size: 17px;
+}
+
+.panel-meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chart-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.panel-empty {
+    padding: 30px 0;
+    text-align: center;
+    color: #7A8AA0;
+    font-size: 13px;
+}
+
+/* Filas compactas */
+
+.mini-row {
+    display: grid;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.mini-row.mini-head {
+    padding-top: 0;
+    padding-bottom: 8px;
+    border-top: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.products-row {
+    grid-template-columns: minmax(0, 1fr) 60px 90px;
+}
+
+.reservations-row {
+    grid-template-columns: 90px minmax(0, 1fr) 105px 70px;
+}
+
+.mini-number {
+    font-weight: 600;
+    text-align: right;
+}
+
+.mini-head .mini-number,
+.products-row.mini-head span:not(:first-child) {
+    text-align: right;
+}
+
+.mini-muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.reservations-row span:nth-child(2),
+.reservations-row strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mini-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.mini-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    font-size: 20px;
+}
+
+.mini-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mini-product-info strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mini-product-info small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.bar-track {
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 6px;
+    background: rgba(11, 18, 32, .07);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--cyan), #0A8FB8);
+    box-shadow: 0 0 10px rgba(30, 200, 245, .4);
+}
+
+.bar-fill.low {
+    background: linear-gradient(90deg, #F59E0B, #D97706);
+    box-shadow: 0 0 10px rgba(245, 158, 11, .4);
+}
+
+@media (max-width: 1100px) {
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .reservations-row {
+        grid-template-columns: 80px minmax(0, 1fr) 100px;
+    }
+
+    .reservations-row span:nth-child(4) {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   TOQUE DE VIDA (acentos, degradados y animaciones)
+========================================================= */
+
+:root {
+    --blue: #2563EB;
+    --cyan-glow: rgba(30, 200, 245, .35);
+}
+
+body {
+    background:
+        radial-gradient(circle at 90% -5%, rgba(30, 200, 245, .22), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(37, 99, 235, .10), transparent 45%),
+        linear-gradient(180deg, #F4F8FB 0%, #FFFFFF 60%);
+    background-attachment: fixed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F4F8FB; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--cyan), var(--cyan-dark));
+    border-radius: 10px;
+    border: 2px solid #F4F8FB;
+}
+
+/* Sidebar con degradado y resplandor */
+.sidebar {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(30, 200, 245, .18), transparent 55%),
+        linear-gradient(180deg, #0B1220 0%, #0F1D36 100%);
+}
+
+.admin-tab.active {
+    color: #FFFFFF;
+    background: linear-gradient(90deg, rgba(30, 200, 245, .35), rgba(30, 200, 245, .06));
+}
+
+.admin-tab:hover {
+    transform: translateX(3px);
+}
+
+/* Cabecera */
+.admin-header {
+    background: linear-gradient(90deg, rgba(255, 255, 255, .9), rgba(30, 200, 245, .12));
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, var(--border), var(--cyan), var(--border)) 1;
+}
+
+.date-chip {
+    color: var(--cyan-dark);
+    font-weight: 600;
+    background: #FFFFFF;
+    border-color: rgba(30, 200, 245, .45);
+    box-shadow: 0 2px 10px rgba(30, 200, 245, .15);
+}
+
+/* Títulos */
+.page-heading,
+.section-header h2 {
+    background: linear-gradient(90deg, #0B1220 30%, var(--cyan-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.table-header h2,
+.panel-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-header h2::before,
+.panel-header h2::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--cyan), var(--blue));
+}
+
+/* Botón principal */
+.add-button {
+    background: linear-gradient(135deg, #1EC8F5, #2563EB);
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, .35);
+}
+
+.add-button:hover {
+    box-shadow: 0 12px 30px rgba(37, 99, 235, .5);
+    filter: brightness(1.08);
+}
+
+.save-button {
+    background: linear-gradient(135deg, #1EC8F5, #2563EB);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, .3);
+}
+
+#loginButton {
+    background: linear-gradient(135deg, #1EC8F5, #2563EB);
+    color: #FFFFFF;
+}
+
+/* Tarjetas de estadísticas: barra de color superior + iconos de color */
+.admin-card,
+.reservation-stat-card {
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp .5s ease both;
+}
+
+.admin-card::after,
+.reservation-stat-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+}
+
+.admin-card:hover,
+.reservation-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(11, 18, 32, .12);
+}
+
+.admin-cards .admin-card:nth-child(2)::after { background: linear-gradient(90deg, #4ADE80, #16A34A); }
+.admin-cards .admin-card:nth-child(3)::after { background: linear-gradient(90deg, #FBBF24, #F97316); }
+.admin-cards .admin-card:nth-child(4)::after { background: linear-gradient(90deg, #1EC8F5, #2563EB); }
+
+.admin-cards .admin-card:nth-child(2) > span { background: rgba(22, 163, 74, .12); border-color: rgba(22, 163, 74, .35); }
+.admin-cards .admin-card:nth-child(3) > span { background: rgba(249, 115, 22, .12); border-color: rgba(249, 115, 22, .35); }
+.admin-cards .admin-card:nth-child(4) > span { background: rgba(30, 200, 245, .15); border-color: rgba(30, 200, 245, .4); }
+
+.admin-card:nth-child(2) { animation-delay: .06s; }
+.admin-card:nth-child(3) { animation-delay: .12s; }
+.admin-card:nth-child(4) { animation-delay: .18s; }
+
+/* Primera tarjeta / total: degradado de marca */
+.admin-cards .admin-card:first-child,
+.reservation-stat-card.total {
+    background: linear-gradient(135deg, #0B1220 0%, #0A5F7D 70%, #1EC8F5 140%);
+    border-color: transparent;
+    box-shadow: 0 12px 30px rgba(10, 143, 184, .35);
+}
+
+.admin-cards .admin-card:first-child::after,
+.reservation-stat-card.total::after {
+    background: linear-gradient(90deg, #1EC8F5, #FFFFFF);
+}
+
+.admin-cards .admin-card:first-child small,
+.reservation-stat-card.total p {
+    color: rgba(255, 255, 255, .75);
+}
+
+.admin-cards .admin-card:first-child strong,
+.reservation-stat-card.total h3 {
+    color: #FFFFFF;
+}
+
+.admin-cards .admin-card:first-child > span,
+.reservation-stat-card.total .reservation-stat-icon {
+    background: rgba(255, 255, 255, .18);
+    border-color: rgba(255, 255, 255, .35);
+    color: #FFFFFF;
+}
+
+.reservation-stat-card.pending::after { background: linear-gradient(90deg, #FBBF24, #F97316); }
+.reservation-stat-card.completed::after { background: linear-gradient(90deg, #4ADE80, #16A34A); }
+.reservation-stat-card.cancelled::after { background: linear-gradient(90deg, #FB7185, #DC2626); }
+
+/* Tablas */
+thead,
+.reservations-table thead {
+    background: linear-gradient(90deg, #E6F7FD, #F4F8FB);
+}
+
+th,
+.reservations-table th {
+    color: var(--cyan-dark);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-size: 11px;
+}
+
+tbody tr:hover,
+.reservations-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(30, 200, 245, .12), rgba(30, 200, 245, .02));
+    box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+.product-icon,
+.mini-icon {
+    background: linear-gradient(135deg, #E6F7FD, #FFFFFF);
+    border-color: rgba(30, 200, 245, .35);
+    box-shadow: 0 2px 8px rgba(30, 200, 245, .15);
+}
+
+.price-promotion strong {
+    font-size: 14px;
+}
+
+/* Insignias */
+.badge.active {
+    background: rgba(30, 200, 245, .18);
+    box-shadow: 0 0 0 3px rgba(30, 200, 245, .08);
+    font-weight: 600;
+}
+
+.badge.promotion {
+    background: linear-gradient(135deg, rgba(251, 191, 36, .22), rgba(249, 115, 22, .15));
+    font-weight: 600;
+}
+
+.reservation-status {
+    box-shadow: 0 0 0 3px rgba(11, 18, 32, .03);
+}
+
+/* Acciones */
+.actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(11, 18, 32, .12);
+}
+
+/* Buscadores */
+.table-header input:focus,
+.reservations-toolbar input:focus,
+.reservations-toolbar select:focus,
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    box-shadow: 0 0 0 4px rgba(30, 200, 245, .18);
+    background: #FFFFFF;
+}
+
+/* Paneles y modales */
+.panel,
+.products-section,
+.reservations-table-wrapper {
+    box-shadow: 0 6px 24px rgba(11, 18, 32, .06);
+}
+
+.modal-content,
+.reservation-details-content {
+    border-top: 4px solid var(--cyan);
+}
+
+.promotion-box {
+    background: linear-gradient(135deg, rgba(251, 191, 36, .14), rgba(249, 115, 22, .08));
+    border-color: rgba(249, 115, 22, .3);
+}
+
+/* Barras de stock */
+.bar-fill {
+    background: linear-gradient(90deg, #1EC8F5, #2563EB);
+}
+
+/* Login */
+.login-card {
+    border-top: 4px solid var(--cyan);
+    box-shadow: 0 30px 80px rgba(30, 200, 245, .22), 0 10px 30px rgba(11, 18, 32, .1);
+}
+
+/* Animaciones */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.products-section,
+.panel,
+.reservations-table-wrapper {
+    animation: fadeUp .6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   REDUCCIÓN DEFINITIVA DE ESPACIOS SUPERIORES Y TÍTULOS
+========================================================= */
+
+/* 1. Eliminar el espacio grande debajo de la barra "Dashboard" */
+.main-content, 
+.content-area, 
+main {
+    padding-top: 10px !important;
+}
+
+.top-header, 
+header.header {
+    margin-bottom: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* 2. Pegar todas las secciones hacia arriba */
+.dashboard-section, 
+#productsSection, 
+#servicesSection, 
+#brandsSection, 
+#reservationsSection {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* 3. Compactar el bloque de Título y Subtítulo */
+.section-header {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    padding: 0 !important;
+}
+
+.section-header h2, 
+.section-header h3 {
+    margin: 0 0 2px 0 !important;
+    padding: 0 !important;
+    font-size: 1.4rem !important; /* Tamaño más proporcionado */
+    line-height: 1.2 !important;
+}
+
+.section-header p {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.2 !important;
+}
+
+/* 4. Acercar las tarjetas de estadísticas al subtítulo */
+.stats-grid, 
+.dashboard-grid {
+    margin-top: 10px !important;
+}
